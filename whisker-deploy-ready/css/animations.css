@@ -1,0 +1,536 @@
+/* =========================================================
+   WhiskerPlay — Subtle Idle & Interactive Animations
+   ========================================================= */
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.08);
+  }
+}
+
+@keyframes stageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes earTwitchLeft {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  55% { transform: rotate(2.5deg); }
+  78% { transform: rotate(-4deg); }
+}
+
+@keyframes earTwitchRight {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(9deg); }
+  55% { transform: rotate(-2.5deg); }
+  78% { transform: rotate(4deg); }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.cat-stage-card {
+  animation: stageFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.layer-ear-left.is-twitching {
+  animation: earTwitchLeft 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.layer-ear-right.is-twitching {
+  animation: earTwitchRight 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.stage-glow {
+  animation: softFloat 5.5s ease-in-out infinite;
+}
+
+.character-card,
+.feature-card {
+  animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==================== Layered Animal Rescue Process Animations ==================== */
+
+/* Continuous Idle Loops */
+@keyframes rescueCloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(14px); }
+}
+
+@keyframes rescueAnimalBreathe {
+  0%, 100% { transform: scaleY(1) translateY(0px); }
+  50% { transform: scaleY(1.03) translateY(-1.5px); }
+}
+
+@keyframes rescueTailWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes rescueAnimalBlink {
+  0%, 92%, 100% { transform: scaleY(0); }
+  96% { transform: scaleY(1); }
+}
+
+@keyframes rescuePersonBreathe {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes rescuePawPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.22); opacity: 0.15; }
+}
+
+@keyframes rescuePinPulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes rescueBeaconGlow {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes rescueRadarPulse {
+  0% { transform: scale(0.25); opacity: 0.8; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes rescuePopIn {
+  0% { opacity: 0; transform: scale(0.75) translateY(8px); }
+  70% { opacity: 1; transform: scale(1.04) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes rescuePinDrop {
+  0% { opacity: 0; transform: translateY(-26px) scale(0.7); }
+  65% { opacity: 1; transform: translateY(3px) scale(1.06); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Step 1: Raise Arm, Aim Camera & Capture Flash */
+@keyframes rescueArmRaise {
+  0% { transform: rotate(28deg) translate(4px, 12px); }
+  55% { transform: rotate(-3deg) translate(0px, -2px); }
+  100% { transform: rotate(0deg) translate(0px, 0px); }
+}
+
+@keyframes rescueViewfinderCone {
+  0%, 35% { opacity: 0; transform: scaleX(0.75); }
+  55% { opacity: 0.75; transform: scaleX(1); }
+  75% { opacity: 0.95; }
+  100% { opacity: 0.35; transform: scaleX(1); }
+}
+
+@keyframes rescueCameraFlash {
+  0%, 54% { opacity: 0; transform: scale(0.4); }
+  64% { opacity: 0.95; transform: scale(1.28); }
+  82% { opacity: 0.15; transform: scale(1.55); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+/* Step 2: Tap Submit, Photo Flies to Portal, Progress Fills */
+@keyframes rescueTapMotion {
+  0%, 15% { transform: rotate(12deg) translate(-6px, 8px); }
+  40% { transform: rotate(-4deg) translate(6px, -6px); }
+  55% { transform: rotate(-2deg) translate(8px, -8px); }
+  75%, 100% { transform: rotate(6deg) translate(0px, 2px); }
+}
+
+@keyframes rescueTapRipple {
+  0%, 38% { opacity: 0; transform: scale(0.3); }
+  48% { opacity: 0.95; transform: scale(0.95); }
+  72% { opacity: 0; transform: scale(1.65); }
+  100% { opacity: 0; }
+}
+
+@keyframes rescueFlyPhoto {
+  0%, 42% { opacity: 0; transform: translate(0px, 0px) scale(0.65) rotate(-6deg); }
+  52% { opacity: 1; transform: translate(28px, -32px) scale(0.95) rotate(2deg); }
+  76% { opacity: 1; transform: translate(118px, -52px) scale(0.88) rotate(5deg); }
+  92% { opacity: 0.85; transform: translate(185px, -18px) scale(0.55) rotate(0deg); }
+  100% { opacity: 0; transform: translate(195px, -12px) scale(0.35); }
+}
+
+@keyframes rescueUploadProgress {
+  0%, 58% { transform: scaleX(0); }
+  90%, 100% { transform: scaleX(1); }
+}
+
+/* Step 4: Route Dot, Van Drive, Wheel Spin, Vet Approach */
+@keyframes rescueRouteDraw {
+  0% { stroke-dashoffset: 220; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes rescueRouteDotMove {
+  0% { transform: translateX(0px); opacity: 0; }
+  12% { opacity: 1; }
+  55% { transform: translateX(198px); opacity: 1; }
+  100% { transform: translateX(198px); opacity: 1; }
+}
+
+@keyframes rescueVanArrive {
+  0% { transform: translateX(-250px); }
+  55% { transform: translateX(6px); }
+  66% { transform: translateX(0px); }
+  100% { transform: translateX(0px); }
+}
+
+@keyframes rescueVanBounce {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-1.8px); }
+  50% { transform: translateY(0px); }
+  75% { transform: translateY(-1.4px); }
+}
+
+@keyframes rescueWheelSpin {
+  0% { transform: rotate(0deg); }
+  60% { transform: rotate(540deg); }
+  100% { transform: rotate(540deg); }
+}
+
+@keyframes rescueVetApproach {
+  0%, 52% { opacity: 0; transform: translateX(-96px) translateY(-18px); }
+  66% { opacity: 1; transform: translateX(-54px) translateY(-8px); }
+  82% { opacity: 1; transform: translateX(-20px) translateY(0px); }
+  94% { opacity: 1; transform: translateX(-4px) translateY(4px); }
+  100% { opacity: 1; transform: translateX(0px) translateY(4px); }
+}
+
+@keyframes rescueHeartFloat {
+  0%, 76% { opacity: 0; transform: translateY(8px) scale(0.6); }
+  88% { opacity: 1; transform: translateY(-4px) scale(1.06); }
+  100% { opacity: 1; transform: translateY(-10px) scale(1); }
+}
+
+/* Transform boxes for independent SVG layer pivots */
+#rescue-stage .rescue-cloud-1,
+#rescue-stage .rescue-cloud-2,
+#rescue-stage #rescue-animal-body,
+#rescue-stage #rescue-animal-tail,
+#rescue-stage #rescue-animal-head,
+#rescue-stage #rescue-animal-eyelids,
+#rescue-stage #rescue-injured-paw-pulse,
+#rescue-stage #rescue-person-torso,
+#rescue-stage #rescue-person-arm-phone,
+#rescue-stage #rescue-person-arm-tap,
+#rescue-stage #rescue-camera-beam,
+#rescue-stage #rescue-camera-flash,
+#rescue-stage #rescue-capture-badge,
+#rescue-stage #rescue-tap-ripple,
+#rescue-stage #rescue-flying-photo,
+#rescue-stage #rescue-upload-bar-fill,
+#rescue-stage #rescue-upload-done,
+#rescue-stage #rescue-step2-pin,
+#rescue-stage #rescue-radar-ring-1,
+#rescue-stage #rescue-radar-ring-2,
+#rescue-stage #rescue-clinic-pin-1,
+#rescue-stage #rescue-clinic-pin-2,
+#rescue-stage #rescue-clinic-pin-3,
+#rescue-stage #rescue-clinic-pin-2-ring,
+#rescue-stage #rescue-clinic-card,
+#rescue-stage #rescue-route-dot,
+#rescue-stage #rescue-van-body-group,
+#rescue-stage #rescue-van-wheel-l,
+#rescue-stage #rescue-van-wheel-r,
+#rescue-stage #rescue-van-beacon,
+#rescue-stage #rescue-vet-rescuer,
+#rescue-stage #rescue-arrival-badge,
+#rescue-stage #rescue-animal-heart,
+#rescue-stage #rescue-dest-pin-pulse {
+  transform-box: fill-box;
+}
+
+/* Always-on idle animations */
+#rescue-stage .rescue-cloud-1 {
+  animation: rescueCloudDrift 9s ease-in-out infinite;
+}
+
+#rescue-stage .rescue-cloud-2 {
+  animation: rescueCloudDrift 12s ease-in-out infinite reverse;
+}
+
+#rescue-stage #rescue-animal-body {
+  transform-origin: 50% 90%;
+  animation: rescueAnimalBreathe 3.2s ease-in-out infinite;
+}
+
+#rescue-stage #rescue-animal-tail {
+  transform-origin: 15% 85%;
+  animation: rescueTailWag 2.8s ease-in-out infinite;
+}
+
+#rescue-stage #rescue-animal-eyelids {
+  transform-origin: 50% 0%;
+  animation: rescueAnimalBlink 4.6s ease-in-out infinite;
+}
+
+#rescue-stage #rescue-person-torso {
+  transform-origin: 50% 90%;
+  animation: rescuePersonBreathe 3.6s ease-in-out infinite;
+}
+
+#rescue-stage #rescue-injured-paw-pulse {
+  transform-origin: 50% 50%;
+  animation: rescuePawPulse 2.1s ease-in-out infinite;
+}
+
+/* Default hidden state for step-specific layers */
+#rescue-stage #layer-step1-fx,
+#rescue-stage #layer-phone-viewfinder,
+#rescue-stage #layer-phone-submit,
+#rescue-stage #layer-step2-portal,
+#rescue-stage #layer-flying-photo,
+#rescue-stage #layer-step3-clinic-finder,
+#rescue-stage #layer-step4-route,
+#rescue-stage #layer-vet-vehicle,
+#rescue-stage #layer-vet-rescuer,
+#rescue-stage #layer-step4-fx {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* -------- STEP 1 STATE -------- */
+#rescue-stage[data-step="1"] .rescue-outdoor-backdrop { opacity: 1; }
+#rescue-stage[data-step="1"] #layer-injured-animal { opacity: 1; transform: translate(0px, 0px) scale(1); }
+#rescue-stage[data-step="1"] #layer-human-rescuer { opacity: 1; transform: translate(0px, 0px); }
+#rescue-stage[data-step="1"] #layer-phone-viewfinder { opacity: 1; }
+#rescue-stage[data-step="1"] #layer-step1-fx { opacity: 1; }
+#rescue-stage[data-step="1"] #rescue-animal-need-pill { opacity: 1; }
+#rescue-stage[data-step="1"] #rescue-animal-safe-pill { opacity: 0; }
+#rescue-stage[data-step="1"] #rescue-animal-brows-worried { opacity: 1; }
+#rescue-stage[data-step="1"] #rescue-animal-brows-happy { opacity: 0; }
+
+#rescue-stage[data-step="1"].is-animating #rescue-person-arm-phone {
+  transform-origin: 18% 78%;
+  animation: rescueArmRaise 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="1"].is-animating #rescue-camera-beam {
+  transform-origin: 0% 50%;
+  animation: rescueViewfinderCone 2.2s ease-out forwards;
+}
+
+#rescue-stage[data-step="1"].is-animating #rescue-camera-flash {
+  transform-origin: 50% 50%;
+  animation: rescueCameraFlash 2.1s ease-out forwards;
+}
+
+#rescue-stage[data-step="1"].is-animating #rescue-capture-badge {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: rescuePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+}
+
+/* -------- STEP 2 STATE (Find Nearby Available Veterinary Clinic) -------- */
+#rescue-stage[data-step="2"] .rescue-outdoor-backdrop { opacity: 0.25; }
+#rescue-stage[data-step="2"] #layer-injured-animal { opacity: 0.22; transform: translate(30px, 20px) scale(0.75); }
+#rescue-stage[data-step="2"] #layer-human-rescuer { opacity: 0; transform: translate(-45px, 0px); }
+#rescue-stage[data-step="2"] #layer-step3-clinic-finder { opacity: 1; transform: scale(1); }
+
+#rescue-stage[data-step="2"] #rescue-radar-ring-1 {
+  transform-origin: 50% 50%;
+  animation: rescueRadarPulse 2.4s ease-out infinite;
+}
+
+#rescue-stage[data-step="2"] #rescue-radar-ring-2 {
+  transform-origin: 50% 50%;
+  animation: rescueRadarPulse 2.4s ease-out infinite 1.1s;
+}
+
+#rescue-stage[data-step="2"].is-animating #rescue-clinic-pin-1 {
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: rescuePinDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+#rescue-stage[data-step="2"].is-animating #rescue-clinic-pin-2 {
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: rescuePinDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+}
+
+#rescue-stage[data-step="2"].is-animating #rescue-clinic-pin-3 {
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: rescuePinDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+}
+
+#rescue-stage[data-step="2"] #rescue-clinic-pin-2-ring {
+  transform-origin: 50% 50%;
+  animation: rescuePinPulse 1.8s ease-out infinite 1.1s;
+}
+
+#rescue-stage[data-step="2"].is-animating #rescue-clinic-card {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: rescuePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+/* -------- STEP 3 STATE (Submit Photograph to WhiskerPlay) -------- */
+#rescue-stage[data-step="3"] .rescue-outdoor-backdrop { opacity: 0.42; }
+#rescue-stage[data-step="3"] #layer-injured-animal { opacity: 0.32; transform: translate(24px, 16px) scale(0.8); }
+#rescue-stage[data-step="3"] #layer-human-rescuer { opacity: 1; transform: translate(-18px, 6px); }
+#rescue-stage[data-step="3"] #rescue-person-arm-phone {
+  transform-origin: 18% 78%;
+  transform: rotate(-10deg) translate(16px, 6px) scale(1.12);
+}
+#rescue-stage[data-step="3"] #layer-phone-submit { opacity: 1; }
+#rescue-stage[data-step="3"] #layer-step2-portal { opacity: 1; transform: translate(0px, 0px) scale(1); }
+#rescue-stage[data-step="3"] #layer-flying-photo { opacity: 1; }
+
+#rescue-stage[data-step="3"].is-animating #rescue-person-arm-tap {
+  transform-origin: 20% 80%;
+  animation: rescueTapMotion 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="3"].is-animating #rescue-tap-ripple {
+  transform-origin: 50% 50%;
+  animation: rescueTapRipple 1.6s ease-out forwards;
+}
+
+#rescue-stage[data-step="3"].is-animating #rescue-flying-photo {
+  transform-origin: 50% 50%;
+  animation: rescueFlyPhoto 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="3"].is-animating #rescue-upload-bar-fill {
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  animation: rescueUploadProgress 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="3"].is-animating #rescue-upload-done {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: rescuePopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.25s forwards;
+}
+
+#rescue-stage[data-step="3"].is-animating #rescue-step2-pin {
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: rescuePinDrop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.15s forwards;
+}
+
+#rescue-stage[data-step="3"] #rescue-step2-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: rescuePinPulse 2s ease-out infinite 2.5s;
+}
+
+/* -------- STEP 4 STATE -------- */
+#rescue-stage[data-step="4"] .rescue-outdoor-backdrop { opacity: 1; }
+#rescue-stage[data-step="4"] #layer-injured-animal { opacity: 1; transform: translate(0px, 0px) scale(1); }
+#rescue-stage[data-step="4"] #layer-human-rescuer { opacity: 0; transform: translate(-45px, 0px); }
+#rescue-stage[data-step="4"] #layer-step4-route { opacity: 1; }
+#rescue-stage[data-step="4"] #layer-vet-vehicle { opacity: 1; }
+#rescue-stage[data-step="4"] #layer-vet-rescuer { opacity: 1; }
+#rescue-stage[data-step="4"] #layer-step4-fx { opacity: 1; }
+#rescue-stage[data-step="4"] #rescue-animal-need-pill { opacity: 0; }
+#rescue-stage[data-step="4"] #rescue-animal-safe-pill { opacity: 1; }
+#rescue-stage[data-step="4"] #rescue-animal-brows-worried { opacity: 0; }
+#rescue-stage[data-step="4"] #rescue-animal-brows-happy { opacity: 1; }
+#rescue-stage[data-step="4"] #rescue-injured-paw-pulse { opacity: 0; animation: none; }
+#rescue-stage[data-step="4"] #rescue-animal-head {
+  transform-origin: 50% 85%;
+  transform: rotate(-4deg) translateY(-2px);
+  transition: transform 0.6s ease 1.7s;
+}
+
+#rescue-stage[data-step="4"].is-animating #rescue-route-progress {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: rescueRouteDraw 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="4"].is-animating #rescue-route-dot {
+  transform-origin: 50% 50%;
+  animation: rescueRouteDotMove 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="4"].is-animating #layer-vet-vehicle {
+  animation: rescueVanArrive 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="4"].is-animating #rescue-van-body-group {
+  animation: rescueVanBounce 0.36s ease-in-out 4;
+}
+
+#rescue-stage[data-step="4"].is-animating #rescue-van-wheel-l,
+#rescue-stage[data-step="4"].is-animating #rescue-van-wheel-r {
+  transform-origin: 50% 50%;
+  animation: rescueWheelSpin 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="4"] #rescue-van-beacon {
+  transform-origin: 50% 50%;
+  animation: rescueBeaconGlow 1.1s ease-in-out infinite;
+}
+
+#rescue-stage[data-step="4"] #rescue-dest-pin-pulse {
+  transform-origin: 50% 50%;
+  animation: rescuePinPulse 2s ease-out infinite;
+}
+
+#rescue-stage[data-step="4"].is-animating #rescue-vet-rescuer {
+  opacity: 0;
+  animation: rescueVetApproach 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#rescue-stage[data-step="4"].is-animating #rescue-arrival-badge {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: rescuePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
+}
+
+#rescue-stage[data-step="4"].is-animating #rescue-animal-heart {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: rescueHeartFloat 2.6s ease-out forwards;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
